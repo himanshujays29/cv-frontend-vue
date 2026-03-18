@@ -52,6 +52,12 @@
     <!-- --------------------------------------------------------------------------------------------- -->
 
     <!-- --------------------------------------------------------------------------------------------- -->
+    <!-- FSM Editor Workspace -->
+    <FSMEditorTabLayout v-if="!simulatorMobileStore.showMobileView" />
+    <BackToFSMButton />
+    <!-- --------------------------------------------------------------------------------------------- -->
+
+    <!-- --------------------------------------------------------------------------------------------- -->
     <!-- Element Properties Panel -->
     <PropertiesPanel v-if="!simulatorMobileStore.showMobileView" />
     <!-- --------------------------------------------------------------------------------------------- -->
@@ -265,6 +271,8 @@ import LayoutElementsPanel from './Panels/LayoutElementsPanel/LayoutElementsPane
 import TestBenchPanel from './Panels/TestBenchPanel/TestBenchPanel.vue'
 import TestBenchCreator from './Panels/TestBenchPanel/TestBenchCreator.vue'
 import TestBenchValidator from './Panels/TestBenchPanel/TestBenchValidator.vue'
+import FSMEditorTabLayout from './Panels/FSMEditorPanel/FSMEditorTabLayout.vue'
+import BackToFSMButton from './Panels/FSMEditorPanel/BackToFSMButton.vue'
 import QuickButtonMobile from './Navbar/QuickButton/QuickButtonMobile.vue'
 import TimingDiagramMobile from './Panels/TimingDiagramPanel/TimingDiagramMobile.vue'
 import ElementsPanelMobile from './Panels/ElementsPanel/ElementsPanelMobile.vue'
