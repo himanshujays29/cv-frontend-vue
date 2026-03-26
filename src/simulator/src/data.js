@@ -20,6 +20,7 @@ import { bitConverterDialog } from './utils'
 import { keyBinder } from '#/components/DialogBox/CustomShortcut.vue'
 import { ExportProject } from '#/components/DialogBox/ExportProject.vue'
 import { ImportProject } from '#/components/DialogBox/ImportProject.vue'
+import { FSM_EDITOR_OPEN_EVENT } from '#/fsm/events'
 
 const logixFunction = {}
 logixFunction.save = save
@@ -43,6 +44,7 @@ logixFunction.createNewCircuitScope = createNewCircuit
 logixFunction.customShortcut = keyBinder
 logixFunction.ExportProject = ExportProject
 logixFunction.ImportProject = ImportProject
+logixFunction.openFsmSynthesizer = openFsmSynthesizer
 export default logixFunction
 
 // Hack to restart tour guide
@@ -55,4 +57,9 @@ function showTourGuideHelper() {
 // Hack to call createNewCircuitScope with keyboard shortcut
 function createNewCircuit() {
     createNewCircuitScope()
+}
+
+function openFsmSynthesizer() {
+    document.dispatchEvent(new Event('ui:close-menus'))
+    document.dispatchEvent(new Event(FSM_EDITOR_OPEN_EVENT))
 }

@@ -12,8 +12,9 @@ import cssInjectedByJsPlugin from "vite-plugin-css-injected-by-js";
 
 // https://vitejs.dev/config/
 export default defineConfig(() => {
-  const version = process.env.VITE_SIM_VERSION || "v0";
+  const version = process.env.VITE_SIM_VERSION || "src";
   const isDesktop = !!process.env.DESKTOP_MODE;
+  const isSourceVersion = version === "src";
 
   return {
     plugins: [
@@ -25,23 +26,31 @@ export default defineConfig(() => {
         // compositionOnly: false,
 
         // you need to set i18n resource including paths !
-        include: fileURLToPath(new URL(`./${version}/src/locales/**`, import.meta.url)),
+        include: fileURLToPath(
+          new URL(isSourceVersion ? "./src/locales/**" : `./${version}/src/locales/**`, import.meta.url),
+        ),
       }),
     ],
     resolve: {
       alias: {
-        "#": fileURLToPath(new URL(`./${version}/src`, import.meta.url)),
-        "@": fileURLToPath(new URL(`./${version}/src/components`, import.meta.url)),
+        "#": fileURLToPath(
+          new URL(isSourceVersion ? "./src" : `./${version}/src`, import.meta.url),
+        ),
+        "@": fileURLToPath(
+          new URL(isSourceVersion ? "./src/components" : `./${version}/src/components`, import.meta.url),
+        ),
       },
     },
-    base: process.env.VITE_BASE || (isDesktop ? "/" : `/simulatorvue/${version}/`),
+    base: process.env.VITE_BASE || (isDesktop || isSourceVersion ? "/" : `/simulatorvue/${version}/`),
     build: {
       outDir: `./dist/simulatorvue/${version}/`,
       assetsDir: "assets",
       chunkSizeWarningLimit: 1600,
       rollupOptions: {
         input: {
-          main: fileURLToPath(new URL(`./${version}/index.html`, import.meta.url)),
+          main: fileURLToPath(
+            new URL(isSourceVersion ? "./index.html" : `./${version}/index.html`, import.meta.url),
+          ),
         },
         output: {
           entryFileNames: `simulator-${version}.js`,

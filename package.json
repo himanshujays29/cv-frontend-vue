@@ -14,7 +14,9 @@
     "format:check": "oxfmt --check \"**/*.ts\"",
     "fmt:check": "npm run format:check",
     "postinstall": "husky install",
-    "test": "vitest --silent"
+    "test": "vitest --silent",
+    "test:fsm": "vitest run src/fsm/**/*.spec.ts --silent",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^6.5.1",
@@ -51,6 +53,7 @@
     "@commitlint/cli": "^17.0.2",
     "@commitlint/config-conventional": "^17.0.2",
     "@intlify/vite-plugin-vue-i18n": "^3.4.0",
+    "@playwright/test": "^1.58.2",
     "@tauri-apps/cli": "2.3.1",
     "@types/jquery": "^3.5.14",
     "@types/webfontloader": "^1.0.0",

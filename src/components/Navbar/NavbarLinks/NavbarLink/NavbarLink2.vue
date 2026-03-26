@@ -25,7 +25,8 @@
                   :key="index"
                   density="compact"
                   :id="listItem.itemid"
-                  @click.stop="logixFunction[listItem.itemid]()"
+                  :aria-label="$t(getMenuItemPath(listItem))"
+                  @click.stop="handleMenuItemClick(listItem)"
                   v-bind="
                   Object.fromEntries(
                       listItem.attributes.map((attr:AttrType) => [
@@ -35,14 +36,32 @@
                   )
               "
               >
-                  <v-list-item-title>{{
-                      $t(
-                          'simulator.nav.' +
-                              navbarItem.text +
-                              '.' +
-                              listItem.item
-                      )
-                  }}</v-list-item-title>
+                  <v-list-item-title class="menuListItemTitle">
+                      <span
+                          v-if="listItem.icon === 'fsm-synthesizer'"
+                          class="menuListItemIcon"
+                          aria-hidden="true"
+                      >
+                          <svg viewBox="0 0 32 32">
+                              <path
+                                  d="M7 7a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm18 0a3 3 0 1 1 0 6 3 3 0 0 1 0-6ZM7 19a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm4-9h10M9.6 12.2l5.3 7.5M23 13v6"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round"
+                                  stroke-width="2.2"
+                              />
+                          </svg>
+                      </span>
+                      <span>{{
+                          $t(
+                              'simulator.nav.' +
+                                  navbarItem.text +
+                                  '.' +
+                                  listItem.item
+                          )
+                      }}</span>
+                  </v-list-item-title>
               </v-list-item>
           </v-list>
       </div>
@@ -56,10 +75,32 @@ interface AttrType {
   name: string
   value: string
 }
-defineProps({
+const props = defineProps({
   navbarItem: { type: Object, default: () => {} },
 })
 const menuButtonIsActive = ref(false)
+
+function getMenuItemPath(listItem: { item: string }) {
+  return `simulator.nav.${props.navbarItem.text}.${listItem.item}`
+}
+
+function handleMenuItemClick(listItem: { itemid?: string | null }) {
+  const actionId = typeof listItem.itemid === 'string' ? listItem.itemid.trim() : ''
+
+  if (!actionId) {
+      menuButtonIsActive.value = false
+      return
+  }
+
+  const action = (logixFunction as Record<string, (() => void) | undefined>)[actionId]
+
+  if (typeof action === 'function') {
+      action()
+  }
+
+  menuButtonIsActive.value = false
+}
+
 const closeMenu = () => {
   menuButtonIsActive.value = false
 }
@@ -119,6 +160,27 @@ onUnmounted(() => {
   height: 10px;
   position: absolute;
   transform: translate(2.5rem, -3px) rotate(-45deg);
+}
+
+.menuListItemTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.menuListItemIcon {
+  width: 1rem;
+  height: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-lite, #ffffff);
+  flex-shrink: 0;
+}
+
+.menuListItemIcon svg {
+  width: 1rem;
+  height: 1rem;
 }
 </style>
 
