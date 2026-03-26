@@ -2,11 +2,11 @@ import FSMGraph, { FSMGraphSnapshot } from "../core/FSMGraph";
 import { createFSMExportPayload, FSMExportPayload } from "./fsmExporter";
 import { importFSMFromJSON, parseFSMJson } from "./fsmImporter";
 
-const FSM_LOCAL_DRAFT_PREFIX = "cv_fsm_draft_";
-const FSM_LOCAL_DRAFT_INDEX_KEY = "cv_fsm_drafts";
-const DEFAULT_AUTOSAVE_INTERVAL_MS = 60_000;
-const DEFAULT_MAX_LOCAL_DRAFTS = 5;
-const DEFAULT_REMOTE_ENDPOINT_TEMPLATE = "/api/v1/projects/:id/fsm";
+export const FSM_LOCAL_DRAFT_PREFIX = "cv_fsm_draft_";
+export const FSM_LOCAL_DRAFT_INDEX_KEY = "cv_fsm_drafts";
+export const DEFAULT_AUTOSAVE_INTERVAL_MS = 60_000;
+export const DEFAULT_MAX_LOCAL_DRAFTS = 5;
+export const DEFAULT_REMOTE_ENDPOINT_TEMPLATE = "/api/v1/projects/:id/fsm";
 
 type Awaitable<T> = T | Promise<T>;
 

@@ -12,9 +12,23 @@ async function stubSimulatorApi(page: Page) {
 
 async function openFsmEditorFromNavbar(page: Page) {
   await page.goto("/");
-  await expect(page.getByRole("button", { name: /tools/i })).toBeVisible();
-  await page.getByRole("button", { name: /tools/i }).click();
-  await page.locator(".menuListItem").filter({ hasText: "FSM Synthesizer" }).click();
+  const toolsButton = page.getByRole("button", { name: /^tools$/i }).first();
+
+  if (!(await toolsButton.isVisible().catch(() => false))) {
+    const drawerToggle = page.locator(".navDrawerButton").first();
+
+    if (await drawerToggle.isVisible().catch(() => false)) {
+      await drawerToggle.click();
+    }
+  }
+
+  await expect(toolsButton).toBeVisible();
+  await toolsButton.click();
+  await page
+    .locator(".menuListItem, .v-list-item, .fsm-toolbar__menu-item")
+    .filter({ hasText: "FSM Synthesizer" })
+    .first()
+    .click();
   await expect(page.getByRole("dialog", { name: /fsm synthesizer editor/i })).toBeVisible();
 }
 
